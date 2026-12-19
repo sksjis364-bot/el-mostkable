@@ -14,7 +14,19 @@
     gtag('js', new Date());
     gtag('config', 'AW-16780900162');
 
-    function trackConversion(sendTo, url, isExternal) {
+    function trackXEvent(eventId) {
+      if (typeof twq === 'function' && eventId) {
+        try {
+          twq('event', eventId, {
+            conversion_id: null,
+            email_address: null,
+            phone_number: null
+          });
+        } catch (e) {}
+      }
+    }
+
+    function trackConversion(sendTo, url, isExternal, xEventId) {
       var done = false;
       var finish = function() {
         if (done) return;
@@ -23,6 +35,8 @@
           window.location.href = url;
         }
       };
+
+      trackXEvent(xEventId);
 
       if (typeof gtag === 'function' && sendTo) {
         gtag('event', 'conversion', {
@@ -75,7 +89,6 @@
     }
     .container { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
 
-    /* Topbar */
     header {
       position: sticky; top: 0; z-index: 100;
       background: rgba(15, 23, 42, 0.94);
@@ -107,7 +120,6 @@
     .btn-wa { background: var(--whatsapp); color: #fff; }
     .btn-ghost { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
 
-    /* Hero */
     .hero-wrap {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #134e4a 100%);
       color: #fff;
@@ -140,7 +152,6 @@
     .metric strong { font-size: 1.35rem; color: #5eead4; display: block; }
     .metric span { font-size: 0.82rem; color: #e2e8f0; }
 
-    /* Quick Strip */
     .quick-strip {
       margin-top: -2.4rem;
       background: var(--surface);
@@ -153,7 +164,6 @@
     .quick-strip h3 { font-size: 1.15rem; font-weight: 900; color: var(--navy); }
     .quick-strip p { color: var(--muted); font-size: 0.93rem; }
 
-    /* Sections */
     section { padding: 3.5rem 0 0; }
     .head { text-align: center; max-width: 650px; margin: 0 auto 2.25rem; }
     .head h2 { font-size: 2rem; font-weight: 900; color: var(--navy); }
@@ -175,7 +185,6 @@
     .card h3 { font-size: 1.18rem; font-weight: 900; margin-bottom: 0.35rem; color: var(--navy); }
     .card p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Guarantees */
     .guarantees {
       margin-top: 3.5rem;
       background: var(--navy);
@@ -194,7 +203,6 @@
     .g-item h3 { color: var(--amber); font-size: 1.05rem; font-weight: 800; margin-bottom: 0.35rem; }
     .g-item p { color: #cbd5e1; font-size: 0.9rem; }
 
-    /* Floating Bar */
     .float-bar { position: fixed; bottom: 18px; left: 18px; z-index: 120; display: flex; gap: 0.65rem; }
     .float-btn {
       padding: 0.78rem 1.15rem; border-radius: 999px; color: #fff; font-weight: 800;
@@ -227,7 +235,7 @@
         <a href="#services">الخدمات</a>
         <a href="#guarantees">الضمانات</a>
       </nav>
-      <a href="tel:+966531433490" onclick="return trackConversion('AW-16780900162/PHONE_LABEL', this.href, false);" class="btn btn-amber">اتصل الآن ☎</a>
+      <a href="tel:+966531433490" onclick="return trackConversion('AW-16780900162/PHONE_LABEL', this.href, false, 'tw-ro34p-ro3b4');" class="btn btn-amber">اتصل الآن ☎</a>
     </div>
   </header>
 
@@ -239,8 +247,8 @@
           <h1>درع حماية ونظافة <span>لمنزلك ومنشأتك</span></h1>
           <p>ننفّذ خدمات تنظيف وتعقيم الشقق، الفلل، المجالس، الستائر، السجاد، والخزانات بأجهزة بخار متقدمة ومواد معتمدة وآمنة.</p>
           <div class="actions">
-            <a href="https://wa.me/966531433490?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B9." target="_blank" rel="noopener noreferrer" onclick="trackConversion('AW-16780900162/WHATSAPP_LABEL', this.href, true);" class="btn btn-wa">حجز واتساب 💬</a>
-            <a href="tel:+966531433490" onclick="return trackConversion('AW-16780900162/PHONE_LABEL', this.href, false);" class="btn btn-ghost">اتصال مباشر ☎</a>
+            <a href="https://wa.me/966531433490?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B9." target="_blank" rel="noopener noreferrer" onclick="trackConversion('AW-16780900162/WHATSAPP_LABEL', this.href, true, 'tw-ro34p-ro3b4');" class="btn btn-wa">حجز واتساب 💬</a>
+            <a href="tel:+966531433490" onclick="return trackConversion('AW-16780900162/PHONE_LABEL', this.href, false, 'tw-ro34p-ro3b4');" class="btn btn-ghost">اتصال مباشر ☎</a>
           </div>
         </div>
 
@@ -264,7 +272,7 @@
         <h3>عروض باقات الدرع اليوم</h3>
         <p>خصم مميز عند دمج تنظيف الخزانات أو المجالس مع التنظيف الشامل.</p>
       </div>
-      <a href="https://wa.me/966531433490?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B9." target="_blank" rel="noopener noreferrer" onclick="trackConversion('AW-16780900162/WHATSAPP_LABEL', this.href, true);" class="btn btn-teal">اطلب العرض الآن</a>
+      <a href="https://wa.me/966531433490?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B9." target="_blank" rel="noopener noreferrer" onclick="trackConversion('AW-16780900162/WHATSAPP_LABEL', this.href, true, 'tw-ro34p-ro3b4');" class="btn btn-teal">اطلب العرض الآن</a>
     </div>
 
     <section id="services">
@@ -357,10 +365,14 @@
   </div>
 
   <div class="float-bar" aria-label="روابط التواصل السريع">
-    <a href="https://wa.me/966531433490?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B9." target="_blank" rel="noopener noreferrer" onclick="trackConversion('AW-16780900162/WHATSAPP_LABEL', this.href, true);" class="float-btn" style="background: var(--whatsapp);">💬 واتساب</a>
-    <a href="tel:+966531433490" onclick="return trackConversion('AW-16780900162/PHONE_LABEL', this.href, false);" class="float-btn" style="background: var(--navy);">☎ اتصال</a>
+    <a href="https://wa.me/966531433490?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B9." target="_blank" rel="noopener noreferrer" onclick="trackConversion('AW-16780900162/WHATSAPP_LABEL', this.href, true, 'tw-ro34p-ro3b4');" class="float-btn" style="background: var(--whatsapp);">💬 واتساب</a>
+    <a href="tel:+966531433490" onclick="return trackConversion('AW-16780900162/PHONE_LABEL', this.href, false, 'tw-ro34p-ro3b4');" class="float-btn" style="background: var(--navy);">☎ اتصال</a>
   </div>
 
   <footer>
     <div class="container">
-      <p>© 2026 الدرع لخدمات الت
+      <p>© 2026 الدرع لخدمات التنظيف والتعقيم. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+</body>
+</html>
